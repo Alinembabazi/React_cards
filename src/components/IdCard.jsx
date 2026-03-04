@@ -1,39 +1,32 @@
+// Part 2: IdCard Component - Presentational component that visually represents a single ID card
+// Part 3: Receives and displays props (id, name, role, department, avatar)
 export default function IdCard({ id, name, role, department, avatar }) {
   return (
-    <div className="bg-white rounded-lg border-2 border-gray-300 shadow-lg overflow-hidden w-full max-w-sm">
-      {/* Card Header with Blue Background */}
-      <div className="bg-blue-600 h-12"></div>
-
-      {/* Card Content */}
-      <div className="p-6">
-        {/* Avatar and Text Info */}
-        <div className="flex items-center gap-4 mb-4">
-          {/* Avatar Image */}
+    <div className="bg-white rounded-lg border border-gray-200 shadow hover:shadow-lg transition-transform transform hover:scale-105 w-full max-w-sm mx-auto">
+      {/* header text similar to screenshot */}
+      <div className="bg-gray-900 text-white py-2 px-4 rounded-t-lg">
+        <span className="text-sm font-semibold">SHECAN CODE ID</span>
+      </div>
+      <div className="flex p-6">
+        <div className="flex-shrink-0">
           <img
             src={avatar}
             alt={name}
-            className="w-20 h-20 rounded-full object-cover border-2 border-blue-600"
+            className="w-20 h-20 rounded-lg object-cover bg-gray-100"
           />
-
-          {/* Basic Info */}
-          <div className="flex-1">
-            <h2 className="text-lg font-bold text-gray-800">{name}</h2>
-            <p className="text-sm text-gray-600">{role}</p>
-          </div>
         </div>
-
-        {/* Divider */}
-        <hr className="my-4 border-gray-300" />
-
-        {/* ID and Department Info */}
-        <div className="space-y-2">
-          <div className="flex justify-between items-center">
-            <span className="text-sm font-semibold text-gray-600">ID Number:</span>
-            <span className="text-sm text-gray-800 font-mono">{id}</span>
-          </div>
-          <div className="flex justify-between items-center">
-            <span className="text-sm font-semibold text-gray-600">Department:</span>
-            <span className="text-sm text-gray-800">{department}</span>
+        <div className="ml-4 flex-1">
+          <h2 className="text-lg font-bold text-gray-800">{name}</h2>
+          <p className="text-sm text-gray-500">{role}</p>
+          <div className="mt-4 space-y-1 text-sm">
+            <div className="flex justify-between">
+              <span className="text-gray-700 font-semibold uppercase">ID Number:</span>
+              <span className="text-gray-900 font-mono font-bold">{id}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-gray-700 font-semibold uppercase">Department:</span>
+              <span className="text-gray-900">{department}</span>
+            </div>
           </div>
         </div>
       </div>

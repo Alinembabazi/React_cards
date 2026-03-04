@@ -1,5 +1,10 @@
+/* Part 4: Add Tailwind Directives to CSS */
+/* Tech Stack: Tailwind CSS */
+/* stylelint-disable-next-line at-rule-no-unknown */
 @tailwind base;
+/* stylelint-disable-next-line at-rule-no-unknown */
 @tailwind components;
+/* stylelint-disable-next-line at-rule-no-unknown */
 @tailwind utilities;
 
 * {

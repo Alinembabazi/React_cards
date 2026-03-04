@@ -1,52 +1,56 @@
+// Part 2: CardList (App) Component - Container component responsible for holding the data and rendering multiple ID cards
+// Optional: if you have local avatar images, put them in src/assets and import them below
+// import beatrice from './assets/beatrice.jpg'
+// import alice from './assets/alice.jpg'
+// import queen from './assets/queen.jpg'
 import IdCard from './components/IdCard'
 
 function App() {
-  // Array of person objects with id, name, role, department, and avatar
+  // Part 3: Define Your Data - Array of objects representing people with at least 3 distinct records
   const people = [
     {
-      id: 'EMP001',
-      name: 'Sarah Anderson',
-      role: 'Senior Developer',
-      department: 'Engineering',
-      avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop'
+      id: 'REG-1501',
+      name: 'Mukagasirabo Beatrice',
+      role: 'Frontend Developer',
+      department: 'Frontend',
+      avatar: 'https://via.placeholder.com/150/4F46E5/FFFFFF?text=MB'
     },
     {
-      id: 'EMP002',
-      name: 'Michael Chen',
-      role: 'Product Manager',
-      department: 'Product',
-      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop'
+      id: 'REG-1052',
+      name: 'Uwase Alice',
+      role: 'Backend Developer',
+      department: 'Backend',
+      avatar: 'https://via.placeholder.com/150/10B981/FFFFFF?text=UA'
     },
     {
-      id: 'EMP003',
-      name: 'Emily Rodriguez',
-      role: 'UX Designer',
-      department: 'Design',
-      avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop'
-    },
-    {
-      id: 'EMP004',
-      name: 'James Thompson',
-      role: 'QA Engineer',
-      department: 'Quality Assurance',
-      avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop'
+      id: 'REG-1503',
+      name: 'Queen Ada',
+      role: 'Full Stack Developer',
+      department: 'Full Stack',
+      avatar: 'https://via.placeholder.com/150/F59E0B/FFFFFF?text=QA'
     }
   ]
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-12 px-4">
-      <div className="max-w-7xl mx-auto">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-12 px-4 flex flex-col items-center justify-center">
+      <div className="w-full max-w-6xl">
         {/* Header */}
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-gray-800 mb-2">ID Card Generator</h1>
-          <p className="text-lg text-gray-600">Employee Identification Cards</p>
+          <h1 className="text-5xl font-extrabold text-gray-900 mb-3 tracking-tight">
+            ID Card Generator
+          </h1>
+          <p className="text-lg text-gray-600">
+            Generate beautiful employee identification cards
+          </p>
         </div>
 
-        {/* Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Part 3: List Rendering - Use .map() method to iterate over array of data */}
+        {/* Part 3: Pass Data via Props - Render IdCard component and pass person's data as props */}
+        {/* Part 3: Unique key prop - Assigned to each rendered element */}
+        <div className="flex flex-wrap justify-center gap-8 w-full">
           {people.map((person) => (
             <IdCard
-              key={person.id}
+              key={person.id}  // Unique key for each card
               id={person.id}
               name={person.name}
               role={person.role}
